@@ -1,0 +1,454 @@
+:root {
+  --bg: #071330;
+  --navy: #0c2154;
+  --navy-2: #12317a;
+  --gold: #f4b400;
+  --panel: #f5f7fb;
+  --seat: #dce6f7;
+  --green: #1d5c3b;
+  --text: #f8fafc;
+  --dark: #0f172a;
+  --danger: #a20b0b;
+  --ok: #16a34a;
+}
+
+* { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+
+body {
+  margin: 0;
+  background: #040b1d;
+  color: var(--text);
+  display: flex;
+  justify-content: center;
+  min-height: 100dvh;
+}
+
+.phone-frame {
+  width: 100%;
+  max-width: 430px;
+  min-height: 100dvh;
+  background: var(--bg);
+  position: relative;
+  padding-bottom: 64px;
+}
+
+.page { display: none; padding: 10px; gap: 8px; flex-direction: column; }
+.page.active { display: flex; }
+
+/* Login & Profile */
+.brand-card { text-align: center; padding: 24px 12px 8px; }
+.bowl-preview img { width: 112px; height: auto; }
+.card {
+  background: var(--navy);
+  border-radius: 14px;
+  padding: 14px;
+  border: 1px solid rgba(255,255,255,0.12);
+}
+label { display: block; font-size: 12px; color: #cbd5e1; margin: 10px 0 4px; }
+input {
+  width: 100%;
+  padding: 11px;
+  border-radius: 10px;
+  border: 1px solid #334155;
+  background: #071330;
+  color: #fff;
+}
+button { cursor: pointer; border: none; border-radius: 10px; font-weight: 700; }
+.btn-primary { background: var(--gold); color: var(--dark); padding: 12px; width: 100%; margin-top: 10px; }
+.btn-secondary { background: #334155; color: #fff; padding: 12px; }
+.btn-ghost { background: transparent; color: #cbd5e1; padding: 10px; width: 100%; margin-top: 6px; }
+.btn-danger { background: var(--danger); color: #fff; padding: 12px; }
+.full { width: 100%; margin-top: 10px; }
+.coin-badge { font-size: 18px; font-weight: 800; color: #fde047; }
+.coin-badge.large { font-size: 26px; margin-top: 8px; }
+.msg, .hint { font-size: 12px; color: #cbd5e1; min-height: 16px; }
+.row-inline { display: flex; gap: 8px; align-items: center; }
+
+/* Game Topbar & Controls */
+.ref-topbar {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 8px;
+}
+.ref-btn-blue {
+  background: #0038ff;
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.ref-btn-navy {
+  background: var(--navy-2);
+  color: #fff;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.2);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.ref-balance-pill {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  background: rgba(255,255,255,0.08);
+  padding: 8px 10px;
+  border-radius: 10px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mode-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.mode-tab {
+  padding: 10px;
+  border-radius: 10px;
+  font-size: 13px;
+  background: var(--navy-2);
+  color: #e2e8f0;
+  border: 1px solid rgba(255,255,255,0.14);
+}
+.mode-tab.active {
+  background: var(--gold);
+  color: var(--dark);
+}
+
+.bet-toolbar {
+  display: grid;
+  grid-template-columns: repeat(3, 46px) 1fr;
+  gap: 6px;
+  align-items: center;
+}
+.chip {
+  height: 40px;
+  background: var(--navy-2);
+  color: #fff;
+  font-size: 13px;
+  border: 1px solid rgba(255,255,255,0.16);
+}
+.chip.active {
+  background: var(--gold);
+  color: var(--dark);
+}
+.btn-confirm {
+  height: 40px;
+  background: var(--green);
+  color: #e2e8f0;
+  font-size: 12px;
+  padding: 0 8px;
+  white-space: nowrap;
+}
+
+/* Table Frame */
+.table-frame {
+  background: var(--navy);
+  border: 2px solid var(--gold);
+  border-radius: 16px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dice-picker-box {
+  background: var(--panel);
+  border-radius: 12px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.dice-strip {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 5px;
+}
+.pick-btn {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  padding: 3px;
+  background: #fff;
+  border-radius: 8px;
+  border: 2px solid transparent;
+  overflow: hidden;
+}
+.pick-btn img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.pick-btn.selected { border-color: #0038ff; box-shadow: 0 0 0 1px #0038ff; }
+.pick-btn.dimmed { opacity: 0.45; }
+.pick-badge {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  background: var(--ok);
+  color: #fff;
+  font-size: 9px;
+  line-height: 1;
+  padding: 2px 4px;
+  border-radius: 999px;
+}
+
+/* Seats K1..K7 */
+.seats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.seat-card {
+  background: var(--seat);
+  color: var(--dark);
+  border-radius: 10px;
+  padding: 6px 4px;
+  text-align: center;
+  min-height: 46px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font-size: 11px;
+  line-height: 1.2;
+}
+.seat-card.active {
+  background: #fef08a;
+  outline: 2px solid var(--gold);
+}
+.seat-card:nth-child(4) { grid-column: 1; }
+.seat-card:nth-child(5) { grid-column: 1; }
+.seat-card:nth-child(6) { grid-column: 3; grid-row: 2; }
+.seat-card:nth-child(7) { grid-column: 3; grid-row: 3; }
+
+/* Batok Arena */
+.arena-center {
+  background: rgba(7, 19, 48, 0.55);
+  border-radius: 12px;
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.arena-callout {
+  background: #0b162c;
+  color: #f8fafc;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 999px;
+  text-align: center;
+  max-width: 100%;
+}
+.batok-area {
+  position: relative;
+  width: 210px;
+  height: 132px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.batok-base { width: 100%; height: 100%; object-fit: contain; }
+.dice-tray {
+  position: absolute;
+  inset: 16px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  z-index: 2;
+}
+.dice-group { display: flex; align-items: center; justify-content: center; gap: 5px; }
+.group-label { font-size: 9px; background: rgba(0,0,0,0.65); padding: 2px 5px; border-radius: 5px; }
+.dice-row { display: flex; gap: 4px; }
+.dice-row img { width: 28px; height: 28px; border-radius: 6px; }
+.batok-cover {
+  position: absolute;
+  width: 152px;
+  top: 4px;
+  z-index: 3;
+  transition: transform 0.45s ease, opacity 0.35s ease;
+}
+.batok-cover.open { transform: translateY(-78px) rotate(-10deg); opacity: 0; pointer-events: none; }
+.batok-cover.shaking { animation: shake 0.35s infinite; }
+
+@keyframes shake {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(-7px, -3px) rotate(-4deg); }
+  75% { transform: translate(7px, 3px) rotate(4deg); }
+}
+
+.dealer-pill {
+  background: #bdd2f5;
+  color: var(--dark);
+  font-size: 11px;
+  font-weight: 800;
+  padding: 6px 14px;
+  border-radius: 8px;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.arena-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.btn-kocok {
+  flex: 1;
+  background: linear-gradient(180deg, #b59449, #7d632a);
+  color: #0b162c;
+  padding: 12px;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  border-radius: 10px;
+}
+.btn-reset-mini {
+  background: #334155;
+  color: #fff;
+  padding: 12px 14px;
+  font-size: 12px;
+  border-radius: 10px;
+}
+
+.log-box {
+  background: #0b152b;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 12px;
+}
+.log-text { color: #cbd5e1; margin-top: 4px; line-height: 1.35; }
+
+.hidden { display: none !important; }
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  max-width: 430px;
+  display: flex;
+  background: #040b1d;
+  border-top: 1px solid #1e293b;
+  z-index: 10;
+}
+.nav-btn { flex: 1; border-radius: 0; background: transparent; color: #94a3b8; padding: 12px; font-size: 13px; }
+.nav-btn.active { color: var(--gold); border-top: 2px solid var(--gold); }
+
+/* Dadu merah (7-12): merah tegas & kontras */
+#red-picks .pick-btn,
+#red-picks .pick-btn.dimmed {
+  position: relative;
+  overflow: hidden;
+  opacity: 1;
+}
+
+#red-picks .pick-btn::after,
+#red-dice::after {
+  content: none;
+}
+
+#red-picks .pick-btn img,
+.pick-btn[data-face="7"] img,
+.pick-btn[data-face="8"] img,
+.pick-btn[data-face="9"] img,
+.pick-btn[data-face="10"] img,
+.pick-btn[data-face="11"] img,
+.pick-btn[data-face="12"] img {
+  filter: saturate(1.45) contrast(1.28) brightness(0.96);
+}
+
+#red-dice img {
+  filter: saturate(1.45) contrast(1.25) brightness(0.98);
+}
+#blue-picks .pick-btn.dimmed,
+#red-picks .pick-btn.dimmed {
+  opacity: 1;
+}
+
+#blue-picks .pick-btn img,
+.pick-btn[data-face="1"] img,
+.pick-btn[data-face="2"] img,
+.pick-btn[data-face="3"] img,
+.pick-btn[data-face="4"] img,
+.pick-btn[data-face="5"] img,
+.pick-btn[data-face="6"] img {
+  filter: saturate(1.25) contrast(1.18) brightness(0.98);
+}
+
+#red-picks .pick-btn img,
+.pick-btn[data-face="7"] img,
+.pick-btn[data-face="8"] img,
+.pick-btn[data-face="9"] img,
+.pick-btn[data-face="10"] img,
+.pick-btn[data-face="11"] img,
+.pick-btn[data-face="12"] img {
+  filter: saturate(1.45) contrast(1.28) brightness(0.96);
+}
+.bowl-stage,
+.batok-dice-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Grup dadu 2x2 di tengah cekungan batok */
+.bowl-dice-grid,
+#bowl-dice {
+  position: absolute;
+  left: 50%;
+  top: 42%; /* geser 48% - 56% sesuai kedalaman cekungan batok */
+  transform: translate(-50%, -50%);
+  display: grid;
+  grid-template-columns: repeat(2, 34px);
+  gap: 2px 2px;
+  justify-items: center;
+  align-items: center;
+  z-index: 2;
+}
+/* Posisikan baki dadu tepat di tengah cekungan batok */
+.batok-area {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.batok-area #dice-tray.dice-tray {
+  position: absolute;
+  left: 50%;
+  top: 44%; /* geser 48%-56% jika perlu pas dengan cekungan */
+  transform: translate(-50%, -50%);
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  gap: 4px 4px;
+  align-items: center;
+  justify-items: center;
+  width: auto;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  z-index: 3;
+}
+
+/* Hilangkan label teks Biru/Merah agar tidak mendorong posisi dadu */
+.batok-area .dice-group .group-label {
+  display: none;
+}
+
+/* Satukan aliran dadu biru & merah agar membentuk formasi 2x2 rapat */
+.batok-area .dice-group,
+.batok-area .dice-row {
+  display: contents;
+}
+
+.batok-area #blue-dice img,
+.batok-area #red-dice img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  border-radius: 4px;
+  margin: 0;
+}

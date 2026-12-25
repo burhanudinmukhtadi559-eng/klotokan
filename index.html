@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Klotokan Coins</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app" class="phone-frame">
+    <!-- HALAMAN 1: LOGIN -->
+    <section id="page-login" class="page active">
+      <div class="brand-card">
+        <div class="bowl-preview">
+          <img src="batok-base.png" alt="Batok" />
+        </div>
+        <h1>KLOTOKAN</h1>
+        <p>Game koin gratis • Bonus 100 koin akun baru</p>
+      </div>
+
+      <form id="auth-form" class="card">
+        <h2 id="auth-title">Masuk Akun</h2>
+        <div id="register-name-group" class="hidden">
+          <label for="auth-name">Nama Panggilan / Lengkap</label>
+          <input type="text" id="auth-name" minlength="2" maxlength="40" placeholder="Contoh: Budi Santoso" />
+        </div>
+        <label for="auth-email">Email</label>
+        <input type="email" id="auth-email" required placeholder="nama@email.com" />
+        <label for="auth-password">Password</label>
+        <input type="password" id="auth-password" required minlength="6" placeholder="Minimal 6 karakter" />
+        <button type="submit" id="auth-submit" class="btn-primary">Masuk</button>
+        <button type="button" id="toggle-auth-mode" class="btn-ghost">Belum punya akun? Daftar</button>
+        <p id="auth-message" class="msg"></p>
+      </form>
+    </section>
+
+    <!-- HALAMAN 2: GAME -->
+    <section id="page-game" class="page game-page">
+      <header class="ref-topbar">
+        <button type="button" id="top-logout-btn" class="ref-btn-blue">keluar</button>
+        <div class="ref-balance-pill">🪙 <span id="coin-balance">0</span> • <span id="tax-label">3%</span></div>
+        <button type="button" id="top-profile-btn" class="ref-btn-navy">Profil</button>
+      </header>
+
+      <div id="betting-controls-wrap">
+        <div class="mode-tabs">
+          <button type="button" class="mode-tab active" data-mode="blue">Biru (1x)</button>
+          <button type="button" class="mode-tab" data-mode="red">Merah (3x)</button>
+        </div>
+
+        <div class="bet-toolbar">
+          <button type="button" class="chip active" data-bet="10">10</button>
+          <button type="button" class="chip" data-bet="20">20</button>
+          <button type="button" class="chip" data-bet="40">40</button>
+          <button type="button" id="confirm-bet-btn" class="btn-confirm">Konfirmasi Pasang</button>
+        </div>
+      </div>
+
+      <div class="table-frame">
+        <div id="dice-picker-box" class="dice-picker-box">
+          <div id="blue-picks" class="dice-strip"></div>
+          <div id="red-picks" class="dice-strip"></div>
+        </div>
+
+        <div id="seats-grid" class="seats-grid"></div>
+
+        <div class="arena-center">
+          <div id="round-status" class="arena-callout">Pilih nilai dadu &amp; pasang taruhan.</div>
+
+          <div class="batok-area">
+            <img src="batok-base.png" class="batok-base" alt="Alas Batok" />
+            <div id="dice-tray" class="dice-tray">
+              <div class="dice-group">
+                <span class="group-label">Biru</span>
+                <div id="blue-dice" class="dice-row"></div>
+              </div>
+              <div class="dice-group">
+                <span class="group-label">Merah</span>
+                <div id="red-dice" class="dice-row"></div>
+              </div>
+            </div>
+            <img id="batok-cover" src="batok-cover.png" class="batok-cover" alt="Tutup Batok" />
+          </div>
+
+          <div id="dealer-badge" class="dealer-pill">BANDAR -</div>
+        </div>
+
+        <div class="arena-actions">
+          <button type="button" id="roll-btn" class="btn-kocok hidden">KOCOK</button>
+          <button type="button" id="clear-bets" class="btn-reset-mini">Reset</button>
+        </div>
+
+        <div class="log-box">
+          <strong>Log Ronde Terbaru</strong>
+          <div id="round-log" class="log-text">Menunggu ronde...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HALAMAN 3: PROFILE -->
+    <section id="page-profile" class="page">
+      <div class="card profile-header">
+        <h2>Profil Pemain</h2>
+        <p id="profile-email">-</p>
+        <div class="coin-badge large">🪙 <span id="profile-coins">0</span> Koin</div>
+      </div>
+
+      <div class="card">
+        <h3>Minta Koin ke Admin</h3>
+        <p class="hint">Jika koin habis, kirim permintaan gratis ke admin.</p>
+        <div class="row-inline">
+          <input type="number" id="request-amount" min="10" max="500" value="100" />
+          <button type="button" id="request-coins-btn" class="btn-primary">Kirim Request</button>
+        </div>
+        <p id="request-status" class="msg"></p>
+      </div>
+
+      <div class="card">
+        <h3>Ganti Password</h3>
+        <form id="change-password-form">
+          <input type="password" id="new-password" minlength="6" required placeholder="Password baru (min. 6 karakter)" />
+          <button type="submit" id="change-password-btn" class="btn-secondary full">Update Password</button>
+        </form>
+        <p id="password-status" class="msg"></p>
+      </div>
+
+      <button type="button" id="logout-btn" class="btn-danger full">Logout Akun</button>
+    </section>
+
+    <!-- NAVIGASI BAWAH -->
+    <nav id="bottom-nav" class="bottom-nav hidden">
+      <button type="button" data-target="page-game" class="nav-btn active">Game</button>
+      <button type="button" data-target="page-profile" class="nav-btn">Profile</button>
+    </nav>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
